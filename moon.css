@@ -1,0 +1,150 @@
+/* =========================================================
+   INTERACTIVE 3D MOON  (#contact → .moon-stage)
+========================================================= */
+.moon-stage {
+    --moon-h: clamp(360px, 64vh, 640px);
+    position: relative;
+    width: 100%;
+    height: var(--moon-h);
+    margin: -6px 0 56px;
+    border-radius: 28px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    isolation: isolate;
+    background:
+        radial-gradient(60% 70% at 50% 50%, rgba(70,40,110,.30), transparent 70%),
+        radial-gradient(90% 90% at 50% 120%, rgba(255,184,166,.10), transparent 60%),
+        rgba(8,5,16,.55);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 30px 90px rgba(0,0,0,.45), inset 0 0 120px rgba(8,4,20,.65);
+}
+
+.moon-stage.is-dragging { cursor: grabbing; }
+
+.moon-stage:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent), 0 30px 90px rgba(0,0,0,.45);
+}
+
+.moon-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 1.4s var(--ease);
+}
+
+.moon-stage.is-ready .moon-canvas { opacity: 1; }
+
+/* vignette + soft film edge so the stage melts into the page */
+.moon-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(8,5,16,.75) 100%),
+        linear-gradient(180deg, rgba(8,5,16,.35), transparent 18%, transparent 82%, rgba(8,5,16,.45));
+}
+
+/* ---------- HUD ---------- */
+.moon-hud {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--ink-faint);
+    text-shadow: 0 2px 14px rgba(0,0,0,.7);
+}
+
+.moon-hud-tl { top: 22px; left: 26px; }
+.moon-hud-bl { bottom: 22px; left: 26px; }
+.moon-hud-br { bottom: 22px; right: 26px; text-align: right; font-variant-numeric: tabular-nums; }
+.moon-hud-tr { top: 16px; right: 18px; pointer-events: auto; gap: 8px; }
+
+.moon-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: moon-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes moon-pulse { 50% { opacity: .35; transform: scale(.7); } }
+
+.moon-btn {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.22);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background .3s, border-color .3s, transform .4s var(--ease), color .3s;
+}
+
+.moon-btn:hover { background: var(--accent); color: #1a0f22; border-color: var(--accent); transform: scale(1.08); }
+.moon-btn:active { transform: scale(.94); }
+
+.moon-hint-touch { display: none; }
+
+@media (pointer: coarse) {
+    .moon-hint-desktop { display: none; }
+    .moon-hint-touch { display: inline; }
+}
+
+@media (max-width: 768px) {
+    .moon-stage { --moon-h: clamp(340px, 54vh, 470px); border-radius: 22px; margin-bottom: 44px; }
+    .moon-hud { font-size: 8px; letter-spacing: 2px; }
+    .moon-hud-tl { top: 16px; left: 18px; }
+    .moon-hud-bl { bottom: 16px; left: 18px; }
+    .moon-hud-br { bottom: 36px; left: 18px; right: auto; text-align: left; }
+    .moon-hud-tr { top: 10px; right: 12px; }
+    .moon-btn { width: 34px; height: 34px; }
+}
+
+/* ---------- no-WebGL fallback: textured CSS sphere ---------- */
+.moon-fallback .moon-canvas { display: none; }
+
+.moon-fallback::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    width: min(70%, calc(var(--moon-h) * .72));
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 35%, rgba(255,255,255,.18), transparent 45%),
+        radial-gradient(circle at 72% 62%, rgba(0,0,0,.85), transparent 62%),
+        var(--moon-img, #777) 40% 50% / 220% 100%;
+    box-shadow: 0 0 80px rgba(255,184,166,.22), 0 0 200px rgba(150,120,255,.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .moon-dot { animation: none; }
+    .moon-canvas { transition: none; }
+}

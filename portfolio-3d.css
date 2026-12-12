@@ -1,0 +1,138 @@
+/* =========================================================
+   PORTFOLIO — 3D UPGRADE  (loads after the page styles)
+   - WebGL depth layer behind the gallery (floating image planes + objects)
+   - curved / tilting CSS-3D cards with glare + layered parallax
+========================================================= */
+#portfolio {
+    position: relative;
+    isolation: isolate;
+}
+
+.pf3d-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.pf3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease);
+}
+
+.pf3d-layer.is-ready .pf3d-canvas { opacity: 1; }
+
+#portfolio > .container,
+#portfolio > .page-bottom {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- gallery stage ---------- */
+#portfolio .h-gallery-viewport {
+    padding-top: 34px;
+    padding-bottom: 44px;
+    margin-top: -20px;
+}
+
+#portfolio .h-gallery-rows { gap: 30px; }
+
+/* outer slide = layout + GSAP only; the 3D card is the inner wrapper */
+#portfolio .h-slide,
+#portfolio .h-slide.glass,
+#portfolio a.h-slide:hover,
+#portfolio .h-slide:hover {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    overflow: visible;
+    transform: none;
+    transition: none;
+}
+
+.h-slide-3d {
+    --rx: 0deg; --ry: 0deg; --rz: 0deg; --tz: 0px; --sc: 1;
+    --gx: 50%; --gy: 50%; --glare: 0; --shx: 0px; --shy: 22px; --lift: 0;
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transform: perspective(1100px) translateZ(var(--tz)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(var(--sc));
+    transform-origin: 50% 50%;
+    will-change: transform;
+    box-shadow:
+        var(--shx) var(--shy) 60px rgba(6,2,16,.5),
+        0 0 0 1px rgba(255,184,166,calc(var(--lift) * .35)),
+        0 24px 70px rgba(255,120,100,calc(var(--lift) * .22));
+}
+
+/* moving light glare + thin rim light */
+.h-slide-3d::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: var(--glare);
+    background: radial-gradient(520px circle at var(--gx) var(--gy), rgba(255,255,255,.30), rgba(255,200,180,.10) 35%, transparent 62%);
+    mix-blend-mode: soft-light;
+}
+
+.h-slide-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: calc(var(--lift) * .9);
+    background: linear-gradient(135deg, rgba(255,184,166,.55), transparent 28%, transparent 72%, rgba(160,140,255,.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    padding: 1px;
+}
+
+#portfolio .h-slide:hover .h-slide-parallax { transform: none; filter: brightness(1.12) saturate(1.08); }
+
+#portfolio .h-slide-parallax {
+    background-position: calc(50% + var(--ix, 0) * 1%) calc(50% + var(--iy, 0) * 1%);
+    transition: filter .5s var(--ease);
+}
+
+#portfolio .h-slide-body > *,
+#portfolio .h-slide-no {
+    transform: translate3d(calc(var(--bx, 0) * 1px), calc(var(--by, 0) * 1px), 0);
+}
+
+#portfolio .h-slide:hover .h-slide-arrow { transform: rotate(45deg) scale(1.1); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 768px) {
+    .pf3d-layer {
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    #portfolio .h-gallery-rows { gap: 22px; }
+    .h-slide-3d { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .h-slide-3d { transform: none !important; will-change: auto; }
+    .pf3d-canvas { transition: none; }
+}

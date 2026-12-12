@@ -1,0 +1,915 @@
+
+/* =========================================================
+   NAQEEB — SHARED STYLES (ONE-PAGE SCROLL)
+========================================================= */
+
+:root {
+    --bg: #100d19;
+    --accent: #ffb8a6;
+    --ink: #fff;
+    --ink-soft: rgba(255,255,255,.68);
+    --ink-faint: rgba(255,255,255,.42);
+    --line: rgba(255,255,255,.14);
+    --ease: cubic-bezier(.22,1,.36,1);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   LENIS SMOOTH SCROLL & BASE STYLES
+========================================================= */
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+html {
+    background: var(--bg);
+    scroll-padding-top: 90px;
+}
+
+body {
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 20;
+    padding: 28px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    animation: fade-down 1s .2s var(--ease) both;
+}
+
+.navbar > * {
+    pointer-events: auto;
+}
+
+.logo {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    text-shadow: 0 4px 20px rgba(0,0,0,.45);
+}
+
+.logo span {
+    font-weight: 400;
+    opacity: .75;
+}
+
+.logo i {
+    color: var(--accent);
+    font-style: normal;
+}
+
+.nav-links {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    width: max-content;
+    max-width: 92vw;
+    padding: 13px 30px;
+    border-radius: 99px;
+
+    background: rgba(16,13,25,.55);
+    border: 1px solid rgba(255,255,255,.32);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--ink);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+/* =========================================================
+   GLOBAL ANIMATIONS
+========================================================= */
+
+@keyframes fade-down {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        translate: 0 22px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE NAVBAR
+========================================================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 18px 6% 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        position: static;
+        transform: none;
+        gap: 24px;
+        padding: 11px 24px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 14px 5% 0;
+    }
+
+    .nav-links {
+        gap: 18px;
+        padding: 10px 20px;
+    }
+
+    .nav-links a {
+        font-size: 11.5px;
+    }
+}
+
+/* =========================================================
+   SHARED BACKGROUND
+========================================================= */
+
+.page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: url('images/hero-bg-clean.jpg') center / cover no-repeat;
+    transform: scale(1.04);
+}
+
+.page-shade {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(12,8,22,.82) 0%,
+            rgba(12,8,22,.92) 55%,
+            rgba(12,8,22,.97) 100%
+        ),
+        radial-gradient(
+            60% 50% at 80% 10%,
+            rgba(255,184,166,.10),
+            transparent 70%
+        );
+}
+
+.page-grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .07;
+    mix-blend-mode: overlay;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   PAGE LAYOUT
+========================================================= */
+
+.page-main {
+    position: relative;
+    z-index: 1;
+    min-height: auto;
+    padding: 96px 8% 56px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: transparent;
+}
+
+.page-main + .page-main {
+    padding-top: 72px;
+}
+
+#contact.page-main {
+    padding-bottom: 84px;
+}
+
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.reveal {
+    will-change: transform, opacity;
+}
+
+/* =========================================================
+   SECTION LABEL
+========================================================= */
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+
+    color: var(--ink-faint);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.label > span {
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+}
+
+/* =========================================================
+   SECTION HEADING
+========================================================= */
+
+.heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 44px;
+}
+
+.heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 8vw, 95px);
+    font-weight: 500;
+    letter-spacing: -.05em;
+    line-height: 1;
+    text-shadow: 0 8px 40px rgba(10,4,24,.45);
+}
+
+.heading h2 span {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+}
+
+.heading .number {
+    padding-bottom: 12px;
+    color: rgba(255,255,255,.35);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* =========================================================
+   GLASS EFFECT
+========================================================= */
+
+.glass {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 7px 7px 7px 26px;
+    border-radius: 99px;
+
+    color: var(--ink);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    cursor: pointer;
+
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.2);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+
+    transition:
+        background .4s,
+        border-color .4s,
+        box-shadow .4s;
+}
+
+.btn .btn-circle {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    font-size: 18px;
+    color: #1a0f22;
+    background: var(--ink);
+
+    transition:
+        transform .5s var(--ease),
+        background .4s;
+}
+
+.btn:hover {
+    background: rgba(255,255,255,.15);
+    border-color: rgba(255,255,255,.4);
+    box-shadow: 0 10px 40px rgba(255,120,100,.25);
+}
+
+.btn:hover .btn-circle {
+    background: var(--accent);
+    transform: rotate(45deg);
+}
+
+/* =========================================================
+   PAGE FOOTER
+========================================================= */
+
+.page-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 20px;
+
+    width: 100%;
+    max-width: 1150px;
+    margin: 44px auto 0;
+    padding-top: 12px;
+
+    border-top: none;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.35);
+}
+
+/* =========================================================
+   PORTFOLIO HORIZONTAL SCROLL GALLERY
+========================================================= */
+
+.h-gallery-wrap {
+    position: relative;
+    margin-top: 12px;
+}
+
+.h-gallery-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 8px 0 18px;
+
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 4%,
+        #000 96%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 4%,
+        #000 96%,
+        transparent 100%
+    );
+}
+
+.h-gallery-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.h-gallery-row {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+    width: max-content;
+    will-change: transform;
+}
+
+.h-slide {
+    position: relative;
+    flex: 0 0 clamp(290px, 34vw, 430px);
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    color: inherit;
+    text-decoration: none;
+
+    transform-origin: center center;
+
+    transition:
+        transform .5s var(--ease),
+        border-color .4s,
+        box-shadow .4s;
+}
+
+.h-slide[hidden] {
+    display: none;
+}
+
+a.h-slide:hover,
+.h-slide:hover {
+    transform: translateY(-6px) scale(1.018);
+    border-color: rgba(255,184,166,.52);
+    box-shadow: 0 20px 52px rgba(255,120,100,.20);
+}
+
+.h-slide-media {
+    position: relative;
+    height: 215px;
+    overflow: hidden;
+    background: var(--thumb);
+}
+
+.h-slide-parallax {
+    position: absolute;
+    inset: -14% -8%;
+    background: var(--thumb) center / cover no-repeat;
+    will-change: transform;
+    transition:
+        transform .7s var(--ease),
+        filter .5s var(--ease);
+}
+
+.h-slide:hover .h-slide-parallax {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+}
+
+.h-slide-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        rgba(10,6,18,.12) 0%,
+        rgba(10,6,18,.68) 100%
+    );
+}
+
+.h-slide-no {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 2;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--accent);
+
+    text-shadow: 0 2px 12px rgba(0,0,0,.65);
+}
+
+.h-slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 22px 22px;
+}
+
+.h-slide-cat {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 9px;
+}
+
+.h-slide h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -.03em;
+    margin-bottom: 9px;
+}
+
+.h-slide p {
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.h-slide-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--line);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-faint);
+}
+
+.h-slide-arrow {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    color: #1a0f22;
+    background: var(--accent);
+
+    font-size: 15px;
+    letter-spacing: 0;
+
+    transition: transform .5s var(--ease);
+}
+
+.h-slide:hover .h-slide-arrow {
+    transform: rotate(45deg);
+}
+
+/* =========================================================
+   GALLERY PROGRESS BAR
+========================================================= */
+
+.h-gallery-track-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--ink-faint);
+}
+
+.h-gallery-progress {
+    position: relative;
+    flex: 1;
+    max-width: 240px;
+    height: 2px;
+
+    border-radius: 99px;
+    background: rgba(255,255,255,.14);
+    overflow: hidden;
+}
+
+.h-gallery-progress-fill {
+    width: 100%;
+    height: 100%;
+
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(.15);
+
+    will-change: transform;
+}
+
+/* =========================================================
+   COSMOS SOCIAL LINKS — FLOATING GLASS ANIMATION
+========================================================= */
+
+.cosmos-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    perspective: 800px;
+}
+
+.cosmos-social {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-width: 145px;
+    padding: 17px 20px;
+
+    border-radius: 50px;
+
+    color: #fff;
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.18);
+
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+
+    animation: socialFloat 5s ease-in-out infinite;
+
+    will-change: translate;
+
+    transition:
+        background .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease;
+}
+
+.cosmos-social:nth-child(2) {
+    animation-delay: -1s;
+}
+
+.cosmos-social:nth-child(3) {
+    animation-delay: -2.2s;
+}
+
+.cosmos-social:nth-child(4) {
+    animation-delay: -3.4s;
+}
+
+.cosmos-social:nth-child(5) {
+    animation-delay: -1.7s;
+}
+
+.cosmos-social i {
+    color: var(--accent);
+    font-size: 16px;
+    font-style: normal;
+
+    transition: transform .4s ease;
+}
+
+/* Floating animation */
+
+@keyframes socialFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+/* Hover interaction */
+
+.cosmos-social:hover {
+    animation-play-state: paused;
+
+    background: rgba(255,184,166,.13);
+    border-color: rgba(255,184,166,.65);
+
+    box-shadow:
+        0 0 25px rgba(255,184,166,.16),
+        inset 0 0 20px rgba(255,255,255,.05);
+
+    translate: 0 -8px;
+    scale: 1.06;
+}
+
+.cosmos-social:hover i {
+    transform: translate(3px,-3px);
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .page-main {
+        padding: 76px 7% 44px;
+    }
+
+    .page-main + .page-main {
+        padding-top: 56px;
+    }
+
+    .heading {
+        margin-bottom: 34px;
+    }
+
+    .page-bottom {
+        margin-top: 36px;
+        font-size: 8px;
+    }
+
+    .h-gallery-viewport {
+        padding: 4px 0 12px;
+
+        -webkit-mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            #000 2%,
+            #000 98%,
+            transparent 100%
+        );
+
+        mask-image: linear-gradient(
+            90deg,
+            transparent 0%,
+            #000 2%,
+            #000 98%,
+            transparent 100%
+        );
+    }
+
+    .h-gallery-rows {
+        gap: 16px;
+    }
+
+    .h-gallery-row {
+        gap: 16px;
+    }
+
+    .h-slide {
+        flex: 0 0 78vw;
+        max-width: 340px;
+    }
+
+    .h-slide-media {
+        height: 180px;
+    }
+
+    .h-slide-body {
+        padding: 16px 18px 18px;
+    }
+
+    .h-slide h3 {
+        font-size: 18px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .cosmos-socials {
+        gap: 12px;
+    }
+
+    .cosmos-social {
+        min-width: 125px;
+        padding: 14px 16px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .page-bottom {
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .h-gallery-row,
+    .h-slide-parallax,
+    .h-gallery-progress-fill {
+        transform: none !important;
+    }
+
+    .h-gallery-viewport {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .cosmos-social {
+        animation: none !important;
+        translate: none !important;
+        scale: 1 !important;
+    }
+}

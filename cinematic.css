@@ -1,0 +1,48 @@
+/* =========================================================
+   CINEMATIC SCROLL LAYER (adds on top of existing design)
+   Transform + opacity only. Disabled for reduced motion.
+========================================================= */
+.cine-w { display: inline-block; will-change: transform, opacity; }
+
+/* scroll-zoom hooks: GSAP tweens --zoom, CSS applies it */
+.h-slide-parallax,
+.wahyu-portrait-stage img { scale: var(--zoom, 1); }
+
+/* floating depth particles (3 depth layers) */
+.cine-particles {
+    position: fixed; inset: 0; z-index: 0;
+    pointer-events: none; overflow: hidden;
+}
+.cine-p { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.cine-p i {
+    display: block; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px 2px rgba(255,184,166,.45);
+    animation: cineDrift var(--dur, 9s) ease-in-out infinite alternate;
+    animation-delay: var(--del, 0s);
+}
+@keyframes cineDrift {
+    from { transform: translate3d(-14px, 0, 0); }
+    to   { transform: translate3d(16px, -22px, 0); }
+}
+
+/* scene-change veil: vignette + letterbox bars */
+.cine-veil {
+    position: fixed; inset: 0; z-index: 15;
+    pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse at center, transparent 42%, rgba(8,5,16,.7) 100%);
+}
+.cine-bar {
+    position: fixed; left: 0; right: 0; height: 6vh; z-index: 16;
+    background: #07040e; pointer-events: none; transform: scaleY(0);
+}
+.cine-bar.t { top: 0; transform-origin: top; }
+.cine-bar.b { bottom: 0; transform-origin: bottom; }
+
+@media (max-width: 768px) {
+    .cine-bar { height: 3.5vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cine-particles, .cine-veil, .cine-bar { display: none !important; }
+    .cine-p i { animation: none; }
+}
